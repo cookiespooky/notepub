@@ -15,6 +15,7 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"sort"
 	"strings"
 	"time"
@@ -1896,6 +1897,11 @@ func releaseLock(f *os.File, path string) {
 }
 
 func fsyncDir(dir string) error {
+	// Windows cannot flush an ordinary directory handle. The temporary file
+	// was already synced and closed before the rename on every platform.
+	if runtime.GOOS == "windows" {
+		return nil
+	}
 	df, err := os.Open(dir)
 	if err != nil {
 		return err

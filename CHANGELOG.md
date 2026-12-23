@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+- Fix Windows indexing when saving JSON artifacts. Keep the file flush and rename on all platforms and skip the unsupported directory flush on Windows.
+
 ## v0.1.10 - 2026-10-23
 
 ### Added
